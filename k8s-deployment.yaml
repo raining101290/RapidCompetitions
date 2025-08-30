@@ -1,0 +1,25 @@
+# k8s-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rapidcompetitions-deployment
+  namespace: production
+  labels:
+    app: rapidcompetitions
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rapidcompetitions
+  template:
+    metadata:
+      labels:
+        app: rapidcompetitions
+    spec:
+      containers:
+        - name: rapidcompetitions
+          image: rainmvc/rapidcompetitions:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          # If your app needs env vars (e.g., DB), add env: section here

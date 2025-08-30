@@ -22,3 +22,14 @@ To Run This Application
     libffi-dev \
     libpq-dev \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+  Docker image: docker.io/rainmvc/rapidcompetitions:latest
+
+  K8s manifests:
+  - k8s-deployment.yaml
+  - k8s-service.yaml
+
+  To deploy:
+  kubectl apply -f k8s-deployment.yaml
+  kubectl apply -f k8s-service.yaml
+
